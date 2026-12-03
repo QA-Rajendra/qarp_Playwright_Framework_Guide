@@ -1,4 +1,4 @@
-async function copyText(text) {
+export async function copyText(text) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     await navigator.clipboard.writeText(text);
     return;
@@ -116,7 +116,7 @@ function buildVsCodeView(rawCode, isCode) {
   return grid;
 }
 
-function enhanceCodeBlocks(container) {
+export function enhanceCodeBlocks(container) {
   const preBlocks = container.querySelectorAll('pre');
 
   preBlocks.forEach((pre) => {

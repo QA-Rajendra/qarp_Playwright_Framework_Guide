@@ -1,0 +1,38 @@
+{
+  "releases": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-03T10:00:00.000Z",
+      "type": "major",
+      "breaking": false,
+      "notes": "Initial reusable NPM package extraction: core fixtures, BasePage/LoginPage, 10 utils, CustomHTMLReporter, globalTeardown, and NPX init CLI.",
+      "exportsCount": 7
+    }
+  ],
+  "installations": [
+    {
+      "id": "inst-demo-1",
+      "projectName": "demo-portal-e2e",
+      "targetPath": "projects/demo-portal-e2e",
+      "packageName": "@qarp/playwright-qa-framework",
+      "version": "1.0.0",
+      "method": "npx init",
+      "template": "standard",
+      "status": "installed",
+      "timestamp": "2026-12-03T11:15:00.000Z",
+      "notes": "Scaffolded standard Playwright suite with Chrome + Custom HTML Reporter."
+    },
+    {
+      "id": "inst-demo-2",
+      "projectName": "demo-admission-suite",
+      "targetPath": "projects/demo-admission-suite",
+      "packageName": "@qarp/playwright-qa-framework",
+      "version": "1.0.0",
+      "method": "npm pack",
+      "template": "minimal",
+      "status": "installed",
+      "timestamp": "2026-12-03T13:30:00.000Z",
+      "notes": "Installed via offline .tgz archive with .auth/session.json reuse."
+    }
+  ]
+}

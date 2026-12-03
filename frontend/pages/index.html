@@ -18,6 +18,11 @@
         </span>
       </a>
 
+      <nav class="header-mode-nav" aria-label="Workspace Mode">
+        <button type="button" id="mode-walkthrough" class="mode-btn on" aria-pressed="true">12-Step Walkthrough</button>
+        <button type="button" id="mode-distribution" class="mode-btn" aria-pressed="false">Framework Distribution</button>
+      </nav>
+
       <div class="top-actions">
         <div class="progress-pill" aria-label="Learning progress">
           <span id="progress-summary">0 / 13 done</span>
@@ -29,83 +34,118 @@
   </header>
 
   <main class="wrap">
-    <div class="top-bar">
-      <div class="search-wrap">
-        <label class="sr-only" for="search-input">Search framework topics</label>
-        <input
-          type="search"
-          id="search-input"
-          class="search-input"
-          placeholder="Search steps, files, commands (e.g. InputOTP, .env, codegen)..."
-          autocomplete="off"
-        >
-        <button type="button" id="search-clear" class="search-clear is-hidden" aria-label="Clear search">Clear</button>
-        <div id="search-results" class="search-results is-hidden" role="region" aria-label="Search results"></div>
+    <section id="walkthrough-workspace" aria-label="Playwright Framework Walkthrough">
+      <div class="top-bar">
+        <div class="search-wrap">
+          <label class="sr-only" for="search-input">Search framework topics</label>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search steps, files, commands (e.g. InputOTP, .env, codegen)..."
+            autocomplete="off"
+          >
+          <button type="button" id="search-clear" class="search-clear is-hidden" aria-label="Clear search">Clear</button>
+          <div id="search-results" class="search-results is-hidden" role="region" aria-label="Search results"></div>
+        </div>
       </div>
-    </div>
 
-    <nav class="tabs" id="tabs" aria-label="Steps"></nav>
+      <nav class="tabs" id="tabs" aria-label="Steps"></nav>
 
-    <div id="status-banner" class="status-card" role="status" aria-live="polite">
-      <p>Loading Playwright framework walkthrough...</p>
-    </div>
+      <div id="status-banner" class="status-card" role="status" aria-live="polite">
+        <p>Loading Playwright framework walkthrough...</p>
+      </div>
 
-    <div id="app-content" class="is-hidden">
-      <div class="step-head">
+      <div id="app-content" class="is-hidden">
+        <div class="step-head">
+          <div>
+            <h1 id="h1"></h1>
+            <p class="sub" id="sub"></p>
+          </div>
+          <button type="button" id="mark-done" class="mark-done">Mark Complete</button>
+        </div>
+
+        <div class="player" aria-label="Framework step walkthrough">
+          <div class="stage">
+            <div class="left">
+              <div class="cap" aria-live="polite">
+                <h2 id="t"></h2>
+                <div class="mr" id="m"></div>
+                <p id="d"></p>
+              </div>
+              <div class="term" id="term">
+                <div class="bar"><i></i><i></i><i></i></div>
+                <div id="out"></div>
+              </div>
+            </div>
+            <div class="right">
+              <h3 class="explorer-head">EXPLORER · TESTSUITE</h3>
+              <ul class="tree" id="tree"></ul>
+            </div>
+          </div>
+          <div class="ctl">
+            <button type="button" id="prev" aria-label="Previous scene">Back</button>
+            <button type="button" class="p" id="play">Play</button>
+            <button type="button" id="next" aria-label="Next scene">Next</button>
+            <div class="prog" id="prog"></div>
+            <div class="n" id="n"></div>
+          </div>
+        </div>
+
+        <div class="audio-bar" aria-label="MP3 voice and background music controls">
+          <div class="audio-controls">
+            <button type="button" id="voice-toggle" aria-pressed="false">Play Voice MP3</button>
+            <button type="button" id="music-toggle" aria-pressed="false">BG Music: Off</button>
+            <label class="vol-label" for="music-volume">
+              <span>Music</span>
+              <input type="range" id="music-volume" min="0" max="100" value="20" aria-label="Background music volume">
+            </label>
+          </div>
+          <div class="audio-links">
+            <span id="audio-status" class="audio-status" aria-live="polite">Ready: MP3 voice</span>
+            <a id="download-voice" class="audio-dl" href="/assets/audio/step-1.mp3" download="step-1-voice.mp3">Voice MP3</a>
+            <a class="audio-dl" href="/assets/audio/revision-mix.mp3" download="qarp-12-step-revision-mix.mp3">Revision Mix MP3</a>
+          </div>
+        </div>
+
+        <div class="scene-pills" id="scene-pills" aria-label="Step sections"></div>
+        <section class="det" id="det" aria-live="polite"></section>
+        <div class="notes" id="notes"></div>
+      </div>
+    </section>
+
+    <section id="dist-workspace" class="dist-workspace is-hidden" aria-label="Framework Distribution">
+      <div class="dist-header-card">
         <div>
-          <h1 id="h1"></h1>
-          <p class="sub" id="sub"></p>
+          <div class="dist-kicker">REUSABLE NPM PACKAGE DISTRIBUTION</div>
+          <h1 class="dist-title">Framework Distribution</h1>
+          <p class="sub">Export core Playwright modules as a portable NPM package, verify dependency compatibility, generate CLI setup commands, bump versions, and track project installations.</p>
         </div>
-        <button type="button" id="mark-done" class="mark-done">Mark Complete</button>
-      </div>
-
-      <div class="player" aria-label="Framework step walkthrough">
-        <div class="stage">
-          <div class="left">
-            <div class="cap" aria-live="polite">
-              <h2 id="t"></h2>
-              <div class="mr" id="m"></div>
-              <p id="d"></p>
-            </div>
-            <div class="term" id="term">
-              <div class="bar"><i></i><i></i><i></i></div>
-              <div id="out"></div>
-            </div>
+        <div class="dist-pkg-controls">
+          <div class="dist-badge-row">
+            <span class="dist-ver-badge" id="dist-version-badge">v1.0.0</span>
+            <span class="dist-scope-tag" id="dist-active-pkg">@qarp/playwright-qa-framework</span>
           </div>
-          <div class="right">
-            <h3 class="explorer-head">EXPLORER · TESTSUITE</h3>
-            <ul class="tree" id="tree"></ul>
+          <div class="dist-scope-form">
+            <label class="sr-only" for="dist-pkg-input">Target NPM Package Name</label>
+            <input type="text" id="dist-pkg-input" class="search-input" value="@qarp/playwright-qa-framework" placeholder="@scope/playwright-qa-framework">
+            <button type="button" id="dist-apply-pkg" class="p">Apply Scope</button>
           </div>
         </div>
-        <div class="ctl">
-          <button type="button" id="prev" aria-label="Previous scene">Back</button>
-          <button type="button" class="p" id="play">Play</button>
-          <button type="button" id="next" aria-label="Next scene">Next</button>
-          <div class="prog" id="prog"></div>
-          <div class="n" id="n"></div>
-        </div>
       </div>
 
-      <div class="audio-bar" aria-label="MP3 voice and background music controls">
-        <div class="audio-controls">
-          <button type="button" id="voice-toggle" aria-pressed="false">Play Voice MP3</button>
-          <button type="button" id="music-toggle" aria-pressed="false">BG Music: Off</button>
-          <label class="vol-label" for="music-volume">
-            <span>Music</span>
-            <input type="range" id="music-volume" min="0" max="100" value="20" aria-label="Background music volume">
-          </label>
-        </div>
-        <div class="audio-links">
-          <span id="audio-status" class="audio-status" aria-live="polite">Ready: MP3 voice</span>
-          <a id="download-voice" class="audio-dl" href="/assets/audio/step-1.mp3" download="step-1-voice.mp3">Voice MP3</a>
-          <a class="audio-dl" href="/assets/audio/revision-mix.mp3" download="qarp-12-step-revision-mix.mp3">Revision Mix MP3</a>
-        </div>
-      </div>
+      <nav class="dist-menu" id="dist-menu" aria-label="Framework Distribution Menu">
+        <button type="button" data-dist-page="overview" class="on">Framework Overview</button>
+        <button type="button" data-dist-page="export">Export Framework</button>
+        <button type="button" data-dist-page="dependencies">NPM Dependencies</button>
+        <button type="button" data-dist-page="install">Installation Commands</button>
+        <button type="button" data-dist-page="version">Version Management</button>
+        <button type="button" data-dist-page="history">Installation History</button>
+      </nav>
 
-      <div class="scene-pills" id="scene-pills" aria-label="Step sections"></div>
-      <section class="det" id="det" aria-live="polite"></section>
-      <div class="notes" id="notes"></div>
-    </div>
+      <div id="dist-status" class="status-card is-hidden" role="status" aria-live="polite"></div>
+      <div id="dist-view" class="dist-view"></div>
+    </section>
   </main>
 
   <script type="module" src="/js/app.js"></script>

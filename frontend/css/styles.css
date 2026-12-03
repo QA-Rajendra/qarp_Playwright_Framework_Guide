@@ -954,3 +954,291 @@ button.p {
     animation: none;
   }
 }
+
+
+/* Framework Distribution Workspace */
+.header-mode-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg);
+  padding: 4px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+}
+
+.mode-btn {
+  border: 0;
+  background: transparent;
+  color: var(--mut);
+  font: 600 13px "Bricolage Grotesque", system-ui, sans-serif;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.mode-btn.on {
+  background: var(--acc);
+  color: #fff;
+}
+
+:root[data-theme="dark"] .mode-btn.on,
+:root[data-theme="dark"] .dist-menu button.on {
+  color: #0c1224;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mode-btn.on,
+  :root:not([data-theme="light"]) .dist-menu button.on {
+    color: #0c1224;
+  }
+}
+
+.dist-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dist-header-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.dist-kicker {
+  font: 700 11px/1 "JetBrains Mono", monospace;
+  letter-spacing: 0.08em;
+  color: var(--acc);
+  margin-bottom: 6px;
+}
+
+.dist-title {
+  margin: 0 0 6px;
+  font: 800 24px/1.15 "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+.dist-pkg-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 280px;
+}
+
+.dist-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dist-ver-badge {
+  font: 700 12px "JetBrains Mono", monospace;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--acc2);
+  color: var(--acc);
+}
+
+.dist-scope-tag {
+  font: 600 12.5px "JetBrains Mono", monospace;
+  color: var(--ink);
+}
+
+.dist-scope-form {
+  display: flex;
+  gap: 8px;
+}
+
+.dist-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dist-menu button {
+  font-size: 13.5px;
+  padding: 8px 13px;
+}
+
+.dist-menu button.on {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: #fff;
+}
+
+.dist-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dist-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.dist-card h2,
+.dist-card h3 {
+  margin: 0 0 8px;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+.dist-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.dist-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.dist-stat-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.dist-stat-box small {
+  display: block;
+  font-size: 12px;
+  color: var(--mut);
+}
+
+.dist-stat-box strong {
+  font: 800 18px/1.3 "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+.dist-file-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.dist-file-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+}
+
+.dist-file-btn:hover,
+.dist-file-btn.on {
+  border-color: var(--acc);
+  background: var(--acc2);
+}
+
+.dist-file-btn code {
+  font: 600 12.5px "JetBrains Mono", monospace;
+  color: var(--ink);
+}
+
+.dist-file-btn span {
+  font-size: 12px;
+  color: var(--mut);
+}
+
+.dist-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.dist-pill {
+  display: inline-block;
+  font: 700 11.5px "JetBrains Mono", monospace;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+
+.dist-pill.ok {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.dist-pill.warn {
+  border-color: #d97706;
+  color: #d97706;
+}
+
+.dist-pill.err {
+  border-color: var(--err);
+  color: var(--err);
+}
+
+.dist-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.dist-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.dist-field input,
+.dist-field select,
+.dist-field textarea {
+  font: 400 13.5px "JetBrains Mono", monospace;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 9px;
+  padding: 8px 10px;
+  width: 100%;
+}
+
+.dist-table-wrap {
+  overflow-x: auto;
+}
+
+.dist-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.dist-table th,
+.dist-table td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.dist-table th {
+  background: var(--acc2);
+}
+
+.dist-code-holder pre {
+  margin: 0;
+}

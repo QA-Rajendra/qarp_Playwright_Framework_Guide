@@ -6,9 +6,21 @@ import { renderTabs, updateCompletedTabs } from '../components/tabs.js';
 import { createPlayer } from '../components/player.js';
 import { initSearch } from '../components/search.js';
 import { createAudioBar } from '../components/audioBar.js';
+import { createDistributionHub } from '../components/distribution/distributionHub.js';
 
 function getDomElements() {
   return {
+    modeWalkthrough: document.getElementById('mode-walkthrough'),
+    modeDistribution: document.getElementById('mode-distribution'),
+    walkthroughWorkspace: document.getElementById('walkthrough-workspace'),
+    distWorkspace: document.getElementById('dist-workspace'),
+    distMenu: document.getElementById('dist-menu'),
+    distStatus: document.getElementById('dist-status'),
+    distView: document.getElementById('dist-view'),
+    distVersionBadge: document.getElementById('dist-version-badge'),
+    distActivePkg: document.getElementById('dist-active-pkg'),
+    distPkgInput: document.getElementById('dist-pkg-input'),
+    distApplyPkg: document.getElementById('dist-apply-pkg'),
     tabs: document.getElementById('tabs'),
     statusBanner: document.getElementById('status-banner'),
     appContent: document.getElementById('app-content'),
@@ -105,6 +117,28 @@ async function initApp() {
   }
 
   const audioBar = createAudioBar(elements);
+  const distributionHub = createDistributionHub(elements);
+  let activeMode = 'walkthrough';
+
+  function setWorkspaceMode(mode, distPage = 'overview', updateHash = true) {
+    activeMode = mode === 'distribution' ? 'distribution' : 'walkthrough';
+    const isDist = activeMode === 'distribution';
+
+    elements.modeWalkthrough.classList.toggle('on', !isDist);
+    elements.modeWalkthrough.setAttribute('aria-pressed', String(!isDist));
+    elements.modeDistribution.classList.toggle('on', isDist);
+    elements.modeDistribution.setAttribute('aria-pressed', String(isDist));
+
+    elements.walkthroughWorkspace.classList.toggle('is-hidden', isDist);
+    elements.distWorkspace.classList.toggle('is-hidden', !isDist);
+
+    if (isDist) {
+      if (updateHash) window.history.replaceState(null, '', `#distribution/${distPage}`);
+      distributionHub.open(distPage);
+    } else if (updateHash && state.steps[state.stepIndex]) {
+      window.history.replaceState(null, '', `#${state.steps[state.stepIndex].id}`);
+    }
+  }
 
   const player = createPlayer(elements, state, {
     onStepChange: (step) => {
@@ -155,14 +189,34 @@ async function initApp() {
           refreshProgressUi();
         });
 
+        elements.modeWalkthrough.addEventListener('click', () => {
+          setWorkspaceMode('walkthrough');
+        });
+
+        elements.modeDistribution.addEventListener('click', () => {
+          setWorkspaceMode('distribution');
+        });
+
         window.addEventListener('hashchange', () => {
+          const hash = window.location.hash.slice(1);
+          if (hash.startsWith('distribution')) {
+            const subPage = hash.split('/')[1] || 'overview';
+            setWorkspaceMode('distribution', subPage, false);
+            return;
+          }
+          if (activeMode !== 'walkthrough') {
+            setWorkspaceMode('walkthrough', 'overview', false);
+          }
           const targetIndex = resolveStepIndexFromHash(state.steps);
           player.loadStep(targetIndex, 0, false);
         });
 
         document.addEventListener('keydown', (event) => {
+          if (activeMode !== 'walkthrough') {
+            return;
+          }
           const tag = event.target && event.target.tagName;
-          if (tag === 'INPUT' || tag === 'TEXTAREA') {
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
             return;
           }
           if (event.key === 'ArrowRight') {
@@ -176,8 +230,16 @@ async function initApp() {
       }
 
       showAppContent(elements);
-      player.loadStep(resolveStepIndexFromHash(state.steps), 0, false);
-      refreshProgressUi();
+      const initialHash = window.location.hash.slice(1);
+      if (initialHash.startsWith('distribution')) {
+        const subPage = initialHash.split('/')[1] || 'overview';
+        player.loadStep(0, 0, false);
+        refreshProgressUi();
+        setWorkspaceMode('distribution', subPage, false);
+      } else {
+        player.loadStep(resolveStepIndexFromHash(state.steps), 0, false);
+        refreshProgressUi();
+      }
     } catch (error) {
       showStatus(
         elements,

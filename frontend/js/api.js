@@ -1,9 +1,14 @@
-async function requestJson(url, fallbackMessage) {
+export async function requestApiJson(url, fallbackMessage, options = {}) {
   let response;
 
   try {
     response = await fetch(url, {
-      headers: { Accept: 'application/json' },
+      ...options,
+      headers: {
+        Accept: 'application/json',
+        ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+        ...(options.headers || {}),
+      },
     });
   } catch {
     throw new Error('Unable to reach the server. Check that the backend is running and try again.');
@@ -21,7 +26,12 @@ async function requestJson(url, fallbackMessage) {
     throw new Error(message);
   }
 
-  return Array.isArray(payload.data) ? payload.data : [];
+  return payload.data;
+}
+
+async function requestJson(url, fallbackMessage) {
+  const data = await requestApiJson(url, fallbackMessage);
+  return Array.isArray(data) ? data : [];
 }
 
 /**

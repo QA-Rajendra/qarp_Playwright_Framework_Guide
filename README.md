@@ -37,18 +37,25 @@ Interactive step-by-step Playwright QA framework learning web application & comp
 QAframeworkExaplin/
 ├── backend/
 │   ├── config/          # Environment loader (no MongoDB — pure static mode)
-│   ├── controllers/     # Express route handlers
-│   ├── data/            # Static 13-step dataset (stepsPart1, stepsPart2, stepsPart3, stepsData)
-│   ├── routes/          # API routes (/api/steps, /api/steps/search, /api/health)
+│   ├── controllers/     # Express route handlers (steps, health, distribution)
+│   ├── data/            # Static 13-step dataset & JSON distribution state
+│   ├── routes/          # API routes (/api/steps, /api/distribution, /api/health)
+│   ├── services/        # Search & reusable NPM packaging/CLI orchestration
 │   └── server.js        # Express static & API server
 ├── frontend/
 │   ├── assets/
 │   │   ├── audio/       # step-1.mp3 .. step-13.mp3, bg-music.mp3, revision-mix.mp3
 │   │   └── images/      # Visual SVG architecture & roadmap diagrams
-│   ├── components/      # QARP UI modules (audioBar, details, player, progress, search, theme)
-│   ├── js/              # App bootstrap & API client
-│   ├── pages/           # index.html
-│   └── styles/          # VS Code Dark+ & Light stylesheets
+│   ├── components/      # QARP UI modules + distribution/ (6 Framework Distribution pages)
+│   ├── css/             # VS Code Dark+ & Light stylesheets
+│   ├── js/              # App bootstrap, API client & distribution API
+│   └── pages/           # index.html
+├── packages/
+│   └── playwright-qa-framework/
+│       ├── bin/         # NPX CLI (`init`, `doctor`, `deps`)
+│       ├── src/         # Reusable core (config, fixtures, pages, utils, reporter, teardown)
+│       ├── templates/   # Project-specific consumer starter templates
+│       └── package.json # @qarp/playwright-qa-framework manifest & exports
 ├── .env.example
 ├── .gitignore
 ├── package.json
