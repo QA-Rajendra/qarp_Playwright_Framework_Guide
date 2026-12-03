@@ -146,6 +146,11 @@ function buildTemplateList(templateMode = 'standard') {
 }
 
 function mergeTargetPackageJson(existingPkg, packageName, frameworkVersion, projectName) {
+  const existingScripts = { ...(existingPkg.scripts || {}) };
+  if (typeof existingScripts.test === 'string' && existingScripts.test.includes('no test specified')) {
+    delete existingScripts.test;
+  }
+
   const next = {
     name: existingPkg.name || projectName,
     version: existingPkg.version || '1.0.0',
@@ -153,7 +158,7 @@ function mergeTargetPackageJson(existingPkg, packageName, frameworkVersion, proj
     ...existingPkg,
     scripts: {
       ...DEFAULT_CONSUMER_SCRIPTS,
-      ...(existingPkg.scripts || {}),
+      ...existingScripts,
     },
     dependencies: {
       ...(existingPkg.dependencies || {}),
