@@ -1,10 +1,11 @@
 # qarp_Playwright_Framework_Guide
 
-npm install @qarp/playwright-qa-framework
-npm install -D @playwright/test
-npx @qarp/playwright-qa-framework init
-npx playwright install chromium
-npm test
+npm install @qarp/playwright-qa-framework  : 
+
+npm install -D @playwright/test   :
+npx @qarp/playwright-qa-framework init   :
+npx playwright install chromium    : 
+npm test    :
 
 **QARP — QA Framework Explain (12-Step Playwright Automation Guide)**
 
