@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 280" width="980" height="280">
+  <rect width="980" height="280" rx="14" fill="#1e1e1e"/>
+  <text x="24" y="34" fill="#cccccc" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700">How baseFixture.js &amp; await use(...) Sandwich Every Test</text>
+
+  <!-- Step 1 Pre -->
+  <rect x="24" y="58" width="290" height="194" rx="10" fill="#252526" stroke="#3b5bdb"/>
+  <text x="40" y="84" fill="#8ea2ff" font-family="Consolas, monospace" font-size="13" font-weight="700">1. BEFORE await use(page)</text>
+  <text x="40" y="112" fill="#e8edff" font-family="Segoe UI, sans-serif" font-size="12.5">• Logger logs TEST START</text>
+  <text x="40" y="138" fill="#e8edff" font-family="Segoe UI, sans-serif" font-size="12.5">• Checks .auth/session.json (&lt; 2h)</text>
+  <text x="40" y="164" fill="#e8edff" font-family="Segoe UI, sans-serif" font-size="12.5">• Restores cookies + localStorage JWT</text>
+  <text x="40" y="190" fill="#e8edff" font-family="Segoe UI, sans-serif" font-size="12.5">• Fallback: LoginPage.login() &amp; save</text>
+  <text x="40" y="222" fill="#9aa8cc" font-family="Segoe UI, sans-serif" font-size="12">टेस्टआधी आपोआप लॉगिन पूर्ण होते</text>
+
+  <!-- Arrow 1 -->
+  <line x1="316" y1="155" x2="346" y2="155" stroke="#38d996" stroke-width="2.5"/>
+  <polygon points="344,149 356,155 344,161" fill="#38d996"/>
+
+  <!-- Step 2 Run -->
+  <rect x="358" y="58" width="264" height="194" rx="10" fill="#183629" stroke="#38d996"/>
+  <text x="374" y="84" fill="#38d996" font-family="Consolas, monospace" font-size="13" font-weight="700">2. AT await use(page)</text>
+  <text x="374" y="114" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Your .spec.js Executes</text>
+  <text x="374" y="142" fill="#d7e0ff" font-family="Consolas, monospace" font-size="12">const admission = new AdmissionPage();</text>
+  <text x="374" y="166" fill="#d7e0ff" font-family="Consolas, monospace" font-size="12">await admission.fillStep1..10();</text>
+  <text x="374" y="190" fill="#d7e0ff" font-family="Consolas, monospace" font-size="12">await expect(dteInput).toBeVisible();</text>
+  <text x="374" y="222" fill="#9aa8cc" font-family="Segoe UI, sans-serif" font-size="12">मुख्य टेस्ट स्क्रिप्ट येथे चालते</text>
+
+  <!-- Arrow 2 -->
+  <line x1="624" y1="155" x2="654" y2="155" stroke="#ffd479" stroke-width="2.5"/>
+  <polygon points="652,149 664,155 652,161" fill="#ffd479"/>
+
+  <!-- Step 3 Post -->
+  <rect x="666" y="58" width="290" height="194" rx="10" fill="#252526" stroke="#ffd479"/>
+  <text x="682" y="84" fill="#ffd479" font-family="Consolas, monospace" font-size="13" font-weight="700">3. AFTER await use(page)</text>
+  <text x="682" y="112" fill="#e8edff" font-family="Segoe UI, sans-serif" font-size="12.5">• Logs PASSED / FAILED + duration</text>
+  <text x="682" y="138" fill="#e8edff" font-family="Segoe UI, sans-serif" font-size="12.5">• Attaches execution.log to report</text>
+  <text x="682" y="164" fill="#e8edff" font-family="Segoe UI, sans-serif" font-size="12.5">• Captures screenshot / video on fail</text>
+  <text x="682" y="190" fill="#e8edff" font-family="Segoe UI, sans-serif" font-size="12.5">• Optional WAIT_ON_FAILURE=true pause</text>
+  <text x="682" y="222" fill="#9aa8cc" font-family="Segoe UI, sans-serif" font-size="12">टेस्टनंतर लॉग्स व रिपोर्ट सेव्ह होतात</text>
+</svg>

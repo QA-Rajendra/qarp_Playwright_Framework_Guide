@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420">
+  <rect width="980" height="420" rx="14" fill="#1e1e1e"/>
+  <rect x="0" y="0" width="980" height="42" rx="14" fill="#252526"/>
+  <rect x="0" y="28" width="980" height="14" fill="#252526"/>
+  <circle cx="24" cy="21" r="6" fill="#ff5f56"/>
+  <circle cx="44" cy="21" r="6" fill="#ffbd2e"/>
+  <circle cx="64" cy="21" r="6" fill="#27c93f"/>
+  <text x="90" y="26" fill="#cccccc" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700">QARP — 12-Step Playwright Framework Learning Roadmap</text>
+
+  <!-- Phase 1 -->
+  <rect x="24" y="62" width="296" height="334" rx="10" fill="#252526" stroke="#3c3c3c"/>
+  <rect x="24" y="62" width="296" height="36" rx="10" fill="#1d2a57"/>
+  <text x="40" y="85" fill="#8ea2ff" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">PHASE 1 · FOUNDATION (STEPS 1–4)</text>
+
+  <rect x="40" y="114" width="264" height="58" rx="8" fill="#1e1e1e" stroke="#3b5bdb"/>
+  <text x="54" y="137" fill="#ffd479" font-family="Consolas, monospace" font-size="13" font-weight="700">Step 1: Project Setup</text>
+  <text x="54" y="157" fill="#9aa8cc" font-family="Segoe UI, sans-serif" font-size="12">package.json, playwright.config.js, workers: 1</text>
+
+  <rect x="40" y="184" width="264" height="58" rx="8" fill="#1e1e1e" stroke="#3b5bdb"/>
+  <text x="54" y="207" fill="#ffd479" font-family="Consolas, monospace" font-size="13" font-weight="700">Step 2: .env &amp; config/env.js</text>
+  <text x="54" y="227" fill="#9aa8cc" font-family="Segoe UI, sans-serif" font-size="12">URL, OTP, DATE_BUTTON, LOOP_COUNT</text>
+
+  <rect x="40" y="254" width="264" height="58" rx="8" fill="#1e1e1e" stroke="#3b5bdb"/>
+  <text x="54" y="277" fill="#ffd479" font-family="Consolas, monospace" font-size="13" font-weight="700">Step 3: 14 Helpers in utils/</text>
+  <text x="54" y="297" fill="#9aa8cc" font-family="Segoe UI, sans-serif" font-size="12">CustomHTMLReporter, WaitUtils, Logger, Faker</text>
+
+  <rect x="40" y="324" width="264" height="58" rx="8" fill="#1e1e1e" stroke="#3b5bdb"/>
+  <text x="54" y="347" fill="#ffd479" font-family="Consolas, monospace" font-size="13" font-weight="700">Step 4: fixtures/baseFixture.js</text>
+  <text x="54" y="367" fill="#9aa8cc" font-family="Segoe UI, sans-serif" font-size="12">loggedInPage, .auth/session.json (2h), use()</text>
+
+  <!-- Phase 2 -->
+  <rect x="342" y="62" width="296" height="334" rx="10" fill="#252526" stroke="#3c3c3c"/>
+  <rect x="342" y="62" width="296" height="36" rx="10" fill="#183629"/>
+  <text x="358" y="85" fill="#38d996" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">PHASE 2 · POM &amp; EXECUTION (STEPS 5–8)</text>
+
+  <rect x="358" y="114" width="264" height="58" rx="8" fill="#1e1e1e" stroke="#2f9e6f"/>
+  <text x="372" y="137" fill="#38d996" font-family="Consolas, monospace" font-size="13" font-weight="700">Step 5: pages/ (POM)</text>
+  <text x="372" y="157" fill="#9aa8cc" font-family="Segoe UI, sans-serif" font-size="12">BasePage, loginPage, admissionPage, InputOTP</text>
+
+  <rect x="358" y="184" width="264" height="58" rx="8" fill="#1e1e1e" stroke="#2f9e6f"/>
+  <text x="372" y="207" fill="#38d996" font-family="Consolas, monospace" font-size="13" font-weight="700">Step 6: First Loop Spec</text>
+  <text x="372" y="227" fill="#9aa8cc" font-family="Segoe UI, sans-serif" font-size="12">40-student loop, expect(), CleanupManager</text>
+
+  <rect x="358" y="254" width="264" height="58" rx="8" fill="#1e1e1e" stroke="#2f9e6f"/>
+  <text x="372" y="277" fill="#38d996" font-family="Consolas, monospace" font-size="13" font-weight="700">Step 7: Reports &amp; Debug</text>
+  <text x="372" y="297" fill="#9aa8cc" font-family="Segoe UI, sans-serif" font-size="12">Custom HTML, Allure, Traces, globalTeardown</text>
+
+  <rect x="358" y="324" width="264" height="58" rx="8" fill="#1e1e1e" stroke="#2f9e6f"/>
+  <text x="372" y="347" fill="#38d996" font-family="Consolas, monospace" font-size="13" font-weight="700">Step 8: Scale &amp; CI/CD</text>
+  <text x="372" y="367" fill="#9aa8cc" font-family="Segoe UI, sans-serif" font-size="12">Department scaling, ESLint, GitHub Actions</text>
+
+  <!-- Phase 3 -->
+  <rect x="660" y="62" width="296" height="334" rx="10" fill="#252526" stroke="#3c3c3c"/>
+  <rect x="660" y="62" width="296" height="36" rx="10" fill="#362247"/>
+  <text x="676" y="85" fill="#d7a8ff" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">PHASE 3 · MASTERY (STEPS 9–12)</text>
+
+  <rect x="676" y="114" width="264" height="58" rx="8" fill="#1e1e1e" stroke="#9d6be6"/>
+  <text x="690" y="137" fill="#d7a8ff" font-family="Consolas, monospace" font-size="13" font-weight="700">Step 9: Advanced Tools</text>
+  <text x="690" y="157" fill="#9aa8cc" font-family="Segoe UI, sans-serif" font-size="12">@sanity tags, networkInterceptor, Bulk Excel</text>
+
+  <rect x="676" y="184" width="264" height="58" rx="8" fill="#1e1e1e" stroke="#9d6be6"/>
+  <text x="690" y="207" fill="#d7a8ff" font-family="Consolas, monospace" font-size="13" font-weight="700">Step 10: Capstone &amp; Practice</text>
+  <text x="690" y="227" fill="#9aa8cc" font-family="Segoe UI, sans-serif" font-size="12">expect() upgrade, 30-line spec, Cheat Sheet</text>
+
+  <rect x="676" y="254" width="264" height="58" rx="8" fill="#1e1e1e" stroke="#9d6be6"/>
+  <text x="690" y="277" fill="#d7a8ff" font-family="Consolas, monospace" font-size="13" font-weight="700">Step 11: Codegen to POM</text>
+  <text x="690" y="297" fill="#9aa8cc" font-family="Segoe UI, sans-serif" font-size="12">playwright codegen -> BasePage -> clean spec</text>
+
+  <rect x="676" y="324" width="264" height="58" rx="8" fill="#1e1e1e" stroke="#9d6be6"/>
+  <text x="690" y="347" fill="#d7a8ff" font-family="Consolas, monospace" font-size="13" font-weight="700">Step 12: Interview &amp; 5-File Kit</text>
+  <text x="690" y="367" fill="#9aa8cc" font-family="Segoe UI, sans-serif" font-size="12">12 Q&amp;As, 60s pitch, Short 5-File Framework</text>
+</svg>

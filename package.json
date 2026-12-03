@@ -1,0 +1,14 @@
+{
+  "name": "qa-framework-explain",
+  "version": "1.0.0",
+  "description": "Interactive Playwright QA Framework step-by-step walkthrough application",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
