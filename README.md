@@ -1,5 +1,11 @@
 # qarp_Playwright_Framework_Guide
 
+npm install @qarp/playwright-qa-framework
+npm install -D @playwright/test
+npx @qarp/playwright-qa-framework init
+npx playwright install chromium
+npm test
+
 **QARP — QA Framework Explain (12-Step Playwright Automation Guide)**
 
 Interactive step-by-step Playwright QA framework learning web application & complete 12-Step Engineering Reference (English + Marathi), built with HTML5, CSS3, Vanilla JavaScript, Node.js, and Express.js using static data.
