@@ -17,11 +17,7 @@ export async function renderDependenciesPage(container, ctx) {
         [ctx.packageName]: `^${report.version}`,
       },
       devDependencies: report.recommendedDevDependencies,
-      scripts: {
-        test: 'npx playwright test',
-        'test:headed': 'npx playwright test --headed',
-        'qa:doctor': 'npx qarp-qa doctor',
-      },
+      scripts: report.recommendedScripts,
     },
     null,
     2

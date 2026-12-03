@@ -10,6 +10,16 @@ npm install -D @playwright/test
 npx @qarp/playwright-qa-framework init
 ```
 
+## Automatic Terminal Syntax Checking
+
+Scaffolded projects automatically include a `pretest` hook (`npx qarp-qa syntax --no-list`) so syntax errors are caught before browsers launch:
+
+```bash
+npm run qa:syntax        # Run node --check + local eslint + playwright test --list
+npm run qa:syntax:watch  # Live re-check whenever you save .js/.mjs/.cjs files
+npm test                 # Automatically runs pretest syntax check before tests
+```
+
 ## Subpath Exports
 
 - `@qarp/playwright-qa-framework` — Full framework barrel

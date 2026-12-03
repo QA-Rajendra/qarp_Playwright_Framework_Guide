@@ -210,15 +210,12 @@ function getDependenciesReport() {
       '@playwright/test': meta.peerDependencies['@playwright/test'],
       eslint: '^9.18.0',
     },
+    recommendedScripts: cliTools.DEFAULT_CONSUMER_SCRIPTS,
     samplePackageJsonSnippet: JSON.stringify(
       {
         dependencies: sampleTargetPkg.dependencies,
         devDependencies: sampleTargetPkg.devDependencies,
-        scripts: {
-          test: 'npx playwright test',
-          'test:headed': 'npx playwright test --headed',
-          'qa:doctor': 'npx qarp-qa doctor',
-        },
+        scripts: cliTools.DEFAULT_CONSUMER_SCRIPTS,
       },
       null,
       2
@@ -301,7 +298,7 @@ function generateInstallCommands(options = {}) {
     template,
     installCommand: installCommandByManager[manager],
     npxInitCommand,
-    verifyCommand: `npx qarp-qa doctor\nnpx playwright test --list`,
+    verifyCommand: `npx qarp-qa doctor\nnpx qarp-qa syntax\nnpx playwright test --list`,
     packageJsonDependencyBlock: JSON.stringify(
       {
         dependencies: {

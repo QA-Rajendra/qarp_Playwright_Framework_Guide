@@ -1,9 +1,21 @@
 #!/usr/bin/env node
 const fs = require('fs');
 const path = require('path');
+const { spawnSync } = require('child_process');
 
 const PACKAGE_ROOT = path.resolve(__dirname, '..');
 const TEMPLATES_ROOT = path.join(PACKAGE_ROOT, 'templates');
+
+const DEFAULT_CONSUMER_SCRIPTS = Object.freeze({
+  pretest: 'npx qarp-qa syntax --no-list',
+  test: 'npx playwright test',
+  'test:headed': 'npx playwright test --headed',
+  'test:smoke': 'npx playwright test --grep "@smoke"',
+  'report:custom': 'npx playwright show-report reports/results',
+  'qa:syntax': 'npx qarp-qa syntax',
+  'qa:syntax:watch': 'npx qarp-qa syntax --watch',
+  'qa:doctor': 'npx qarp-qa doctor',
+});
 
 function getPackageMeta() {
   return JSON.parse(fs.readFileSync(path.join(PACKAGE_ROOT, 'package.json'), 'utf8'));
@@ -140,11 +152,7 @@ function mergeTargetPackageJson(existingPkg, packageName, frameworkVersion, proj
     private: existingPkg.private !== undefined ? existingPkg.private : true,
     ...existingPkg,
     scripts: {
-      test: 'npx playwright test',
-      'test:headed': 'npx playwright test --headed',
-      'test:smoke': 'npx playwright test --grep "@smoke"',
-      'report:custom': 'npx playwright show-report reports/results',
-      'qa:doctor': 'npx qarp-qa doctor',
+      ...DEFAULT_CONSUMER_SCRIPTS,
       ...(existingPkg.scripts || {}),
     },
     dependencies: {
@@ -262,10 +270,151 @@ function runDoctor(targetDir = process.cwd()) {
   };
 }
 
+function collectJsFiles(rootDir) {
+  const skipDirs = new Set(['node_modules', '.git', 'reports', 'test-results', 'playwright-report', '.auth']);
+  const results = [];
+
+  function walk(currentDir) {
+    if (!fs.existsSync(currentDir)) return;
+    const entries = fs.readdirSync(currentDir, { withFileTypes: true });
+    for (const entry of entries) {
+      if (entry.isDirectory()) {
+        if (!skipDirs.has(entry.name)) {
+          walk(path.join(currentDir, entry.name));
+        }
+      } else if (/\.(js|mjs|cjs)$/i.test(entry.name)) {
+        results.push(path.join(currentDir, entry.name));
+      }
+    }
+  }
+
+  walk(rootDir);
+  return results.sort();
+}
+
+/**
+ * Runs Node JS syntax validation, optional local ESLint rules, and optional Playwright discovery.
+ * @param {string} [targetDir=process.cwd()]
+ * @param {{ includeList?: boolean, quiet?: boolean }} [options]
+ */
+function runSyntaxCheck(targetDir = process.cwd(), options = {}) {
+  const resolved = path.resolve(targetDir);
+  const files = collectJsFiles(resolved);
+  const errors = [];
+
+  for (const filePath of files) {
+    const res = spawnSync(process.execPath, ['--check', filePath], { encoding: 'utf8' });
+    if (res.status !== 0) {
+      errors.push({
+        check: 'node --check',
+        file: path.relative(resolved, filePath).replace(/\\/g, '/'),
+        message: (res.stderr || res.stdout || 'Syntax error').trim(),
+      });
+    }
+  }
+
+  let eslintRan = false;
+  const localEslint = path.join(
+    resolved,
+    'node_modules',
+    '.bin',
+    process.platform === 'win32' ? 'eslint.cmd' : 'eslint'
+  );
+  if (fs.existsSync(localEslint) && files.length > 0) {
+    eslintRan = true;
+    const lintRes = spawnSync(localEslint, ['.'], {
+      cwd: resolved,
+      encoding: 'utf8',
+      shell: process.platform === 'win32',
+    });
+    if (lintRes.status !== 0) {
+      errors.push({
+        check: 'eslint',
+        file: '.',
+        message: (lintRes.stdout || lintRes.stderr || 'ESLint reported errors').trim(),
+      });
+    }
+  }
+
+  let listRan = false;
+  const hasLocalPw = fs.existsSync(path.join(resolved, 'node_modules', '@playwright', 'test'));
+  if (options.includeList !== false && hasLocalPw) {
+    listRan = true;
+    const pwBin = path.join(
+      resolved,
+      'node_modules',
+      '.bin',
+      process.platform === 'win32' ? 'playwright.cmd' : 'playwright'
+    );
+    const listRes = spawnSync(pwBin, ['test', '--list'], {
+      cwd: resolved,
+      encoding: 'utf8',
+      shell: process.platform === 'win32',
+    });
+    if (listRes.status !== 0) {
+      errors.push({
+        check: 'playwright test --list',
+        file: 'tests/',
+        message: (listRes.stderr || listRes.stdout || 'Playwright test discovery failed').trim(),
+      });
+    }
+  }
+
+  return {
+    ok: errors.length === 0,
+    targetDir: resolved,
+    filesChecked: files.length,
+    eslintRan,
+    playwrightListRan: listRan,
+    errors,
+  };
+}
+
+function watchSyntax(targetDir = process.cwd(), options = {}) {
+  const resolved = path.resolve(targetDir);
+  const runOnce = () => {
+    const report = runSyntaxCheck(resolved, options);
+    const stamp = new Date().toLocaleTimeString();
+    if (report.ok) {
+      console.log(`[${stamp}] SYNTAX OK (${report.filesChecked} file(s), eslint=${report.eslintRan}, pwList=${report.playwrightListRan})`);
+    } else {
+      console.error(`[${stamp}] SYNTAX FAILED (${report.errors.length} issue(s)):`);
+      for (const err of report.errors) {
+        console.error(`  - [${err.check}] ${err.file}: ${err.message}`);
+      }
+    }
+  };
+
+  console.log(`[QARP Syntax Watch] Watching ${resolved} for .js/.mjs/.cjs edits (Ctrl+C to exit)...`);
+  runOnce();
+
+  let timer = null;
+  const watcher = fs.watch(resolved, { recursive: true }, (_eventType, filename) => {
+    if (!filename) return;
+    const normalized = String(filename).replace(/\\/g, '/');
+    if (/(^|\/)(node_modules|\.git|reports|test-results|playwright-report|\.auth)(\/|$)/.test(normalized)) {
+      return;
+    }
+    if (!/\.(js|mjs|cjs)$/i.test(normalized)) return;
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(runOnce, 250);
+  });
+
+  return watcher;
+}
+
 function parseCliArgs(argv) {
   const args = argv.slice(2);
   const command = args[0] && !args[0].startsWith('-') ? args[0] : 'init';
-  const flags = { template: 'standard', force: false, dryRun: false, targetDir: process.cwd() };
+  const flags = {
+    template: 'standard',
+    force: false,
+    dryRun: false,
+    watch: false,
+    noList: false,
+    json: false,
+    targetDir: process.cwd(),
+  };
 
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
@@ -273,6 +422,9 @@ function parseCliArgs(argv) {
     else if (arg === '--version' || arg === '-v') flags.version = true;
     else if (arg === '--force') flags.force = true;
     else if (arg === '--dry-run') flags.dryRun = true;
+    else if (arg === '--watch' || arg === '-w') flags.watch = true;
+    else if (arg === '--no-list') flags.noList = true;
+    else if (arg === '--json') flags.json = true;
     else if (arg === '--template' && args[i + 1]) flags.template = args[++i];
     else if (arg === '--scope' && args[i + 1]) flags.scope = args[++i];
     else if (arg === '--package' && args[i + 1]) flags.packageName = args[++i];
@@ -288,6 +440,7 @@ ${meta.name} v${meta.version} CLI
 
 Usage:
   npx ${meta.name} init [targetDir] [options]
+  npx ${meta.name} syntax [targetDir] [--watch] [--no-list] [--json]
   npx ${meta.name} doctor [targetDir]
   npx ${meta.name} deps
 
@@ -297,6 +450,9 @@ Options:
   --package <name>               Full npm package name override
   --force                        Overwrite existing files
   --dry-run                      Preview scaffold plan without writing files
+  --watch, -w                    Re-run syntax check automatically on file edits
+  --no-list                      Skip playwright test --list during fast pretest checks
+  --json                         Print JSON output (syntax command)
   --version, -v                  Print package version
   --help, -h                     Show this help message
 `);
@@ -324,23 +480,46 @@ if (require.main === module) {
     }, null, 2));
     process.exit(0);
   }
-  if (command === 'doctor') {
+  if (command === 'syntax') {
+    if (flags.watch) {
+      watchSyntax(flags.targetDir, { includeList: !flags.noList });
+    } else {
+      const report = runSyntaxCheck(flags.targetDir, { includeList: !flags.noList });
+      if (flags.json) {
+        console.log(JSON.stringify(report, null, 2));
+      } else if (report.ok) {
+        console.log(
+          `[QARP Syntax] PASSED (${report.filesChecked} file(s), eslint=${report.eslintRan}, pwList=${report.playwrightListRan})`
+        );
+      } else {
+        console.error(`[QARP Syntax] FAILED (${report.errors.length} error(s)):`);
+        for (const err of report.errors) {
+          console.error(`  - [${err.check}] ${err.file}: ${err.message}`);
+        }
+      }
+      process.exit(report.ok ? 0 : 1);
+    }
+  } else if (command === 'doctor') {
     const report = runDoctor(flags.targetDir);
     console.log(JSON.stringify(report, null, 2));
     process.exit(report.compatibility.compatible ? 0 : 1);
+  } else {
+    const result = initProject(flags);
+    console.log(`\n[QARP CLI] ${result.dryRun ? 'Dry-run plan' : 'Initialized'} ${result.packageName}@${result.version} in ${result.targetDir}`);
+    for (const file of result.files) {
+      console.log(`  - [${file.action}] ${file.path}`);
+    }
+    console.log(`\nNext steps:\n  cd "${result.targetDir}"\n  npm install\n  npx playwright install chromium\n  npm run qa:syntax\n  npm test\n`);
   }
-
-  const result = initProject(flags);
-  console.log(`\n[QARP CLI] ${result.dryRun ? 'Dry-run plan' : 'Initialized'} ${result.packageName}@${result.version} in ${result.targetDir}`);
-  for (const file of result.files) {
-    console.log(`  - [${file.action}] ${file.path}`);
-  }
-  console.log(`\nNext steps:\n  cd "${result.targetDir}"\n  npm install\n  npx playwright install chromium\n  npm test\n`);
 }
 
 module.exports = {
+  DEFAULT_CONSUMER_SCRIPTS,
   getPackageMeta,
   checkCompatibility,
+  collectJsFiles,
+  runSyntaxCheck,
+  watchSyntax,
   planScaffold,
   initProject,
   runDoctor,
