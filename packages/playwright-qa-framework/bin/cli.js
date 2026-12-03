@@ -122,7 +122,7 @@ function buildTemplateList(templateMode = 'standard') {
   const baseFiles = [
     { src: '.env.example', dest: '.env.example' },
     { src: '.env.example', dest: '.env' },
-    { src: '.gitignore', dest: '.gitignore' },
+    { src: 'gitignore.template', dest: '.gitignore' },
     { src: 'playwright.config.js', dest: 'playwright.config.js' },
     { src: 'tests/smoke.spec.js', dest: 'tests/smoke.spec.js' },
   ];

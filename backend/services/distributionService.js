@@ -38,7 +38,7 @@ const ROLE_DESCRIPTIONS = {
   'src/utils/testUtils.js': 'Viewport presets, layout detection, screenshots, WAIT_ON_FAILURE debug helper',
   'src/utils/index.js': 'Utilities subpath barrel export',
   'templates/.env.example': 'Consumer `.env` credential & runtime flags template',
-  'templates/.gitignore': 'Protects `.env`, `.auth/`, `reports/`, and `node_modules/`',
+  'templates/gitignore.template': 'Protects `.env`, `.auth/`, `reports/`, and `node_modules/`',
   'templates/playwright.config.js': 'Pre-wired Playwright config consuming package reporter & teardown',
   'templates/eslint.config.mjs': 'Flat ESLint quality guard configuration for consumer tests',
   'templates/fixtures/projectFixture.js': 'Thin consumer fixture layer composing core fixtures with local POMs',
