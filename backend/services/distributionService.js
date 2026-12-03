@@ -268,7 +268,7 @@ function generateInstallCommands(options = {}) {
   const installTargets = {
     registry: `${packageName}@^${meta.version}`,
     tarball: `./${packageName.replace('@', '').replace('/', '-')}-${meta.version}.tgz`,
-    github: 'github:QA-Rajendra/qarp_Playwright_Framework_Guide',
+    github: 'github:QA-Rajendra/qarp_Playwright_Framework_Guide#pkg',
     local: `file:../QAframeworkExaplin/packages/playwright-qa-framework`,
   };
   const pkgTarget = installTargets[sourceMode];
@@ -302,7 +302,12 @@ function generateInstallCommands(options = {}) {
     packageJsonDependencyBlock: JSON.stringify(
       {
         dependencies: {
-          [packageName]: sourceMode === 'tarball' ? `file:${pkgTarget}` : `^${meta.version}`,
+          [packageName]:
+            sourceMode === 'tarball'
+              ? `file:${pkgTarget}`
+              : sourceMode === 'github' || sourceMode === 'local'
+                ? pkgTarget
+                : `^${meta.version}`,
         },
         devDependencies: {
           '@playwright/test': meta.peerDependencies['@playwright/test'],

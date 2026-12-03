@@ -5,9 +5,13 @@ Reusable Playwright QA Automation Framework NPM package extracted cleanly from *
 ## Installation
 
 ```bash
-npm install @qarp/playwright-qa-framework
+# Install directly from GitHub package branch (#pkg) — no npmjs account needed:
+npm install github:QA-Rajendra/qarp_Playwright_Framework_Guide#pkg
 npm install -D @playwright/test
-npx @qarp/playwright-qa-framework init
+npx qarp-qa init
+
+# Or once published on npmjs.com:
+npm install @qarp/playwright-qa-framework
 ```
 
 ## Automatic Terminal Syntax Checking
