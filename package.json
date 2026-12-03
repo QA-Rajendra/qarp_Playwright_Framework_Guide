@@ -1,0 +1,51 @@
+{
+  "name": "@qarp/playwright-qa-framework",
+  "version": "1.0.0",
+  "description": "Reusable, modular Playwright QA Automation Framework with fixtures, BasePage/LoginPage POM, smart waits, Faker data generators, network interceptor, HTML reporter, and NPX scaffolding CLI.",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./config": "./src/config/env.js",
+    "./fixtures": "./src/fixtures/baseFixture.js",
+    "./pages": "./src/pages/index.js",
+    "./utils": "./src/utils/index.js",
+    "./reporter": "./src/reporter/CustomHTMLReporter.js",
+    "./teardown": "./src/teardown/globalTeardown.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "qarp-qa": "./bin/cli.js",
+    "playwright-qa-framework": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "templates/",
+    "README.md"
+  ],
+  "keywords": [
+    "playwright",
+    "qa-framework",
+    "automation",
+    "page-object-model",
+    "e2e",
+    "testing",
+    "qarp"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^9.0.0",
+    "dotenv": "^16.4.7"
+  },
+  "peerDependencies": {
+    "@playwright/test": "^1.48.0"
+  },
+  "peerDependenciesMeta": {
+    "@playwright/test": {
+      "optional": false
+    }
+  }
+}

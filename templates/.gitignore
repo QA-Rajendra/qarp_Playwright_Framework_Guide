@@ -1,0 +1,10 @@
+node_modules/
+.env
+.auth/
+reports/
+test-results/
+playwright-report/
+blob-report/
+*.log
+.DS_Store
+Thumbs.db
