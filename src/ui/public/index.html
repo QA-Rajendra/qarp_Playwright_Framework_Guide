@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>QARP — Playwright Project Dashboard & Framework UI</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">QARP</span>
+        <span class="brand-text">
+          <strong>QARP Project UI</strong>
+          <small id="hdr-project-path">Loading project...</small>
+        </span>
+      </div>
+
+      <div class="top-actions">
+        <span class="dist-ver-badge" id="hdr-pkg-version">v1.0.0</span>
+        <span class="dist-pill" id="hdr-status-pill">Checking...</span>
+        <button type="button" id="theme-toggle" aria-label="Toggle color theme">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="tabs" id="ui-tabs" aria-label="QARP Project Sections">
+      <button type="button" data-page="dashboard" class="on">Project Dashboard</button>
+      <button type="button" data-page="setup">Auto Setup (init)</button>
+      <button type="button" data-page="deps">Dependencies &amp; Doctor</button>
+      <button type="button" data-page="syntax">Syntax &amp; Pretest</button>
+      <button type="button" data-page="framework">Framework Core</button>
+      <button type="button" data-page="commands">NPX Commands</button>
+    </nav>
+
+    <div id="ui-alert" class="status-card is-hidden" role="status" aria-live="polite"></div>
+    <section id="ui-view" class="dist-view"></section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

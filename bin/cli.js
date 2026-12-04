@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const { startUiServer } = require('../src/ui/server');
 
 const PACKAGE_ROOT = path.resolve(__dirname, '..');
 const TEMPLATES_ROOT = path.join(PACKAGE_ROOT, 'templates');
@@ -12,6 +13,7 @@ const DEFAULT_CONSUMER_SCRIPTS = Object.freeze({
   'test:headed': 'npx playwright test --headed',
   'test:smoke': 'npx playwright test --grep "@smoke"',
   'report:custom': 'npx playwright show-report reports/results',
+  'qa:ui': 'npx qarp-qa ui',
   'qa:syntax': 'npx qarp-qa syntax',
   'qa:syntax:watch': 'npx qarp-qa syntax --watch',
   'qa:doctor': 'npx qarp-qa doctor',
@@ -418,6 +420,9 @@ function parseCliArgs(argv) {
     watch: false,
     noList: false,
     json: false,
+    noOpen: false,
+    autoInit: false,
+    port: 5050,
     targetDir: process.cwd(),
   };
 
@@ -430,6 +435,9 @@ function parseCliArgs(argv) {
     else if (arg === '--watch' || arg === '-w') flags.watch = true;
     else if (arg === '--no-list') flags.noList = true;
     else if (arg === '--json') flags.json = true;
+    else if (arg === '--no-open') flags.noOpen = true;
+    else if (arg === '--auto-init') flags.autoInit = true;
+    else if (arg === '--port' && args[i + 1]) flags.port = Number.parseInt(args[++i], 10) || 5050;
     else if (arg === '--template' && args[i + 1]) flags.template = args[++i];
     else if (arg === '--scope' && args[i + 1]) flags.scope = args[++i];
     else if (arg === '--package' && args[i + 1]) flags.packageName = args[++i];
@@ -445,6 +453,7 @@ ${meta.name} v${meta.version} CLI
 
 Usage:
   npx ${meta.name} init [targetDir] [options]
+  npx ${meta.name} ui [targetDir] [--port 5050] [--auto-init] [--no-open]
   npx ${meta.name} syntax [targetDir] [--watch] [--no-list] [--json]
   npx ${meta.name} doctor [targetDir]
   npx ${meta.name} deps
@@ -455,6 +464,9 @@ Options:
   --package <name>               Full npm package name override
   --force                        Overwrite existing files
   --dry-run                      Preview scaffold plan without writing files
+  --port <number>                Port for UI server (default: 5050, auto-fallbacks if busy)
+  --auto-init                    Auto-initialize missing framework files before opening UI
+  --no-open                      Do not auto-open browser when starting UI
   --watch, -w                    Re-run syntax check automatically on file edits
   --no-list                      Skip playwright test --list during fast pretest checks
   --json                         Print JSON output (syntax command)
@@ -485,7 +497,28 @@ if (require.main === module) {
     }, null, 2));
     process.exit(0);
   }
-  if (command === 'syntax') {
+  if (command === 'ui') {
+    startUiServer({
+      targetDir: flags.targetDir,
+      port: flags.port,
+      open: !flags.noOpen,
+      autoInit: flags.autoInit,
+      cliTools: {
+        DEFAULT_CONSUMER_SCRIPTS,
+        getPackageMeta,
+        checkCompatibility,
+        collectJsFiles,
+        runSyntaxCheck,
+        watchSyntax,
+        planScaffold,
+        initProject,
+        runDoctor,
+      },
+    }).catch((err) => {
+      console.error(`[QARP UI] Failed to start: ${err && err.message ? err.message : err}`);
+      process.exit(1);
+    });
+  } else if (command === 'syntax') {
     if (flags.watch) {
       watchSyntax(flags.targetDir, { includeList: !flags.noList });
     } else {
@@ -528,4 +561,5 @@ module.exports = {
   planScaffold,
   initProject,
   runDoctor,
+  startUiServer,
 };
