@@ -17,8 +17,12 @@ const cliTools = require(path.join(PACKAGE_ROOT, 'bin', 'cli.js'));
 
 const ROLE_DESCRIPTIONS = {
   'package.json': 'NPM package manifest, exports map, CLI bin entry, engines & peerDependencies',
-  'bin/cli.js': 'NPX CLI (`init`, `doctor`, `deps`) for automated destination setup',
+  'bin/cli.js': 'NPX CLI (`init`, `ui`, `syntax`, `doctor`, `deps`) for automated setup & UI',
   'src/index.js': 'Top-level framework barrel re-exporting all reusable modules',
+  'src/ui/server.js': 'Portable zero-dependency HTTP server launching QARP UI inside any project',
+  'src/ui/public/index.html': 'Portable QARP Project Dashboard UI markup',
+  'src/ui/public/styles.css': 'Portable VS Code Dark+/Light design system CSS',
+  'src/ui/public/app.js': 'Portable interactive Dashboard, Setup, Doctor & Syntax UI controller',
   'src/config/env.js': 'Portable `.env` & runtime config loader resolved against project cwd',
   'src/fixtures/baseFixture.js': 'Composable `createBaseFixtures` + cached `.auth/session.json` + logger',
   'src/pages/BasePage.js': 'Parent Page Object wrapping smart clicks, fills, and navigation waits',
@@ -281,7 +285,10 @@ function generateInstallCommands(options = {}) {
 
   const scopeMatch = packageName.match(/^(@[^/]+)\//);
   const scopeArg = scopeMatch ? ` --scope ${scopeMatch[1]}` : ` --package ${packageName}`;
-  const npxInitCommand = `npx ${packageName} init --template ${template}${packageName !== meta.name ? scopeArg : ''}${forceFlag}${dryRunFlag}`;
+  const npxInitCommand =
+    sourceMode === 'github'
+      ? `npx -p github:QA-Rajendra/qarp_Playwright_Framework_Guide#pkg qarp-qa init --template ${template}${forceFlag}${dryRunFlag}\n# Or launch QARP UI & auto-setup in one command:\nnpx -p github:QA-Rajendra/qarp_Playwright_Framework_Guide#pkg qarp-qa ui --auto-init`
+      : `npx ${packageName} init --template ${template}${packageName !== meta.name ? scopeArg : ''}${forceFlag}${dryRunFlag}`;
 
   const plan = cliTools.planScaffold({
     targetDir: path.join(SANDBOX_PROJECTS_DIR, 'preview-project'),
@@ -298,7 +305,7 @@ function generateInstallCommands(options = {}) {
     template,
     installCommand: installCommandByManager[manager],
     npxInitCommand,
-    verifyCommand: `npx qarp-qa doctor\nnpx qarp-qa syntax\nnpx playwright test --list`,
+    verifyCommand: `npx qarp-qa doctor\nnpx qarp-qa syntax\nnpx qarp-qa ui\nnpx playwright test --list`,
     packageJsonDependencyBlock: JSON.stringify(
       {
         dependencies: {
